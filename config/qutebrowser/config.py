@@ -2,6 +2,9 @@
 #   qute://help/configuring.html
 #   qute://help/settings.html
 
+import os
+
+home = os.path.expanduser("~")
 # Change the argument to True to still load settings configured via autoconfig.yml
 config.load_autoconfig(False)
 
@@ -26,9 +29,10 @@ config.set('content.javascript.enabled', True, 'devtools://*')
 config.set('content.javascript.enabled', True, 'chrome://*/*')
 config.set('content.javascript.enabled', True, 'qute://*/*')
 
+userscripts_pattern = f"file://{home}/.local/share/qutebrowser/userscripts/*"
 # Allow locally loaded documents to access remote URLs.
-config.set('content.local_content_can_access_remote_urls', True, 'file:///home/nathan/.local/share/qutebrowser/userscripts/*')
-config.set('content.local_content_can_access_file_urls', False, 'file:///home/nathan/.local/share/qutebrowser/userscripts/*')
+config.set('content.local_content_can_access_remote_urls', True, userscripts_pattern)
+config.set('content.local_content_can_access_file_urls', False, userscripts_pattern)
 
 c.url.start_pages = ["https://www.google.com"]
 c.url.searchengines = {

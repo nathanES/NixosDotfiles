@@ -1,4 +1,4 @@
-{ pkgs, caelestia-shell, ...}:
+{ pkgs, dotfiles, caelestia-shell, ...}:
 {
     imports = [
         caelestia-shell.homeManagerModules.default
@@ -22,7 +22,7 @@
                 { id = "bluetooth"; enabled = true; }
                 { id = "battery"; enabled = false; }
             ];
-            paths.wallpaperDir = "../../wallpapers/";
+            paths.wallpaperDir = "${dotfiles}/wallpapers";
         };
         cli = {
             enable = true; # Also add caelestia-cli to path

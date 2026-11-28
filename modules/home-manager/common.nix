@@ -1,13 +1,16 @@
-{ pkgs, config, hostname, ... }:
+{ pkgs, config, username, home, hostname, dotfiles, ... }:
 let
-    dotfiles = "/home/nathan/NixosDotfiles";
     link = config.lib.file.mkOutOfStoreSymlink;
 in
 {
-    home.username = "nathan";
-    home.homeDirectory = "/home/nathan";
+    home.username = "${username}";
+    home.homeDirectory = "${home}";
 
     home.stateVersion = "26.05";
+
+    imports = [
+        ./programs/neovim.nix
+    ];
 
     # Packages for all hosts
     home.packages = with pkgs; [
@@ -17,7 +20,8 @@ in
         ani-cli
         vlc
         yazi
-	qutebrowser
+        qutebrowser
+        go
     ];
 
     programs.bash = {
@@ -25,9 +29,29 @@ in
         shellAliases = {
             nrs = "sudo nixos-rebuild switch --flake $HOME/NixosDotfiles#$(hostname)";
             nrt = "sudo nixos-rebuild test --flake $HOME/NixosDotfiles#$(hostname)";
+            vim = "nvim";
+            vi = "nvim";
         };
     };
 
+    # ---
+    # Hyprland
+    # ---
+    xdg.configFile."hypr/common.lua".source  = link "${dotfiles}/config/hypr/common.lua";
+    xdg.configFile."hypr/${hostname}.lua".source  = link "${dotfiles}/config/hypr/${hostname}.lua";
+    xdg.configFile."hypr/hyprland.lua".text = ''
+    require("common")
+    require("${hostname}")
+    '';
+
+    # ---
+    # Git
+    # ---
+    xdg.configFile."git/config".source = link "${dotfiles}/config/git/config";
+
+    # ---
+    # Alacritty
+    # ---
     xdg.configFile."alacritty/common.toml".source = link "${dotfiles}/config/alacritty/common.toml";
     xdg.configFile."alacritty/${hostname}.toml".source = link "${dotfiles}/config/alacritty/${hostname}.toml";
     xdg.configFile."alacritty/alacritty.toml".text = ''
@@ -38,15 +62,9 @@ in
     ]
     '';
 
-    xdg.configFile."hypr/common.lua".source  = link "${dotfiles}/config/hypr/common.lua";
-    xdg.configFile."hypr/${hostname}.lua".source  = link "${dotfiles}/config/hypr/${hostname}.lua";
-    xdg.configFile."hypr/hyprland.lua".text = ''
-    require("common")
-    require("${hostname}")
-    '';
-
+    # ---
+    # Qutebrowser
+    # ---
     xdg.configFile."qutebrowser/config.py".source = link "${dotfiles}/config/qutebrowser/config.py";
     xdg.configFile."qutebrowser/greasemonkey".source = link "${dotfiles}/config/qutebrowser/greasemonkey";
-
-    xdg.configFile."git/config".source = link "${dotfiles}/config/git/config";
 }
