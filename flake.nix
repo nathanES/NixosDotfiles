@@ -16,54 +16,45 @@
     };
 
     outputs = { self, nixpkgs, home-manager, caelestia-shell, ...}:
+    let 
+        username = "nathan";
+        home = "/home/${username}";
+        dotfiles = "/${home}/NixosDotfiles";
+        mkHost = { hostname, extraArgs ? {} }: nixpkgs.lib.nixosSystem {
+        specialArgs = {
+            inherit hostname username home dotfiles;
+        } // extraArgs;
+        modules = [
+            ./hosts/${hostname}
+            home-manager.nixosModules.home-manager
+            {
+                home-manager = {
+                    useGlobalPkgs = true;
+                    useUserPackages = true;
+                    backupFileExtension = "backup";
+                    extraSpecialArgs = {
+                        inherit hostname username home dotfiles;
+                    } // extraArgs;
+                    users.${username} = {
+                        imports = [
+                            ./modules/home-manager/common.nix
+                            ./modules/home-manager/${hostname}.nix
+                        ];
+                    };
+                };
+            }
+        ];
+    };
+    in
     {
         nixosConfigurations = {
-            framework = nixpkgs.lib.nixosSystem {
-                modules = [
-                    ./hosts/framework
-                    home-manager.nixosModules.home-manager
-                    {
-                        home-manager = {
-                            useGlobalPkgs = true;
-                            useUserPackages = true;
-                            extraSpecialArgs = {
-                                inherit caelestia-shell;
-                                hostname = "framework";
-                            };
-                            users.nathan = {
-                                imports = [
-                                    ./modules/home-manager/common.nix
-                                    ./modules/home-manager/framework.nix
-                                ];
-                            };
-                            backupFileExtension = "backup";
-                        };
-                    }
-                ];
+            framework = mkHost {
+                hostname = "framework";
+                extraArgs = { inherit caelestia-shell; };
             };
-
-            desktop = nixpkgs.lib.nixosSystem {
-                modules = [
-                    ./hosts/desktop
-                    home-manager.nixosModules.home-manager
-                    {
-                        home-manager = {
-                            useGlobalPkgs = true;
-                            useUserPackages = true;
-                            extraSpecialArgs = {
-                                inherit caelestia-shell;
-                                hostname = "desktop";
-                            };
-                            users.nathan = {
-                                imports = [
-                                    ./modules/home-manager/common.nix
-                                    ./modules/home-manager/desktop.nix
-                                ];
-                            };
-                            backupFileExtension = "backup";
-                        };
-                    }
-                ];
+            desktop = mkHost {
+                hostname = "desktop";
+                extraArgs = { inherit caelestia-shell; };
             };
         };
     };
