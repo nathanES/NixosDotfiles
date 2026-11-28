@@ -19,7 +19,7 @@
     let 
         username = "nathan";
         home = "/home/${username}";
-        dotfiles = "/${home}/NixosDotfiles";
+        dotfiles = "${home}/NixosDotfiles";
         mkHost = { hostname, extraArgs ? {} }: nixpkgs.lib.nixosSystem {
         specialArgs = {
             inherit hostname username home dotfiles;
