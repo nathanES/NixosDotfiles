@@ -28,6 +28,13 @@
     # Enable the OpenSSH daemon.
     services.openssh.enable = true;
 
+    programs.ssh = {
+        startAgent = true;
+        extraConfig = ''
+            AddKeysToAgent yes
+        '';
+    };
+
     programs.bash.loginShellInit = ''
         if [ "$(tty)" = "/dev/tty1" ] && [ -z "$HYPRLAND_INSTANCE_SIGNATURE" ]; then
             exec start-hyprland
