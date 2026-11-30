@@ -41,4 +41,5 @@ c.url.searchengines = {
         '!yt': 'https://www.youtube.com/results?search_query={}',
         '!ytm': 'https://music.youtube.com/search?q={}',
         '!gh': 'https://github.com/search?o=desc&q={}&s=stars',
+        '!nxpkg': 'https://search.nixos.org/packages?query={}',
 }

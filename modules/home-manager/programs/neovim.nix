@@ -12,12 +12,18 @@ in
         fd
         unzip
         gnumake
+        # Languages
+        go
+        lua
+        python3
         # Neovim Lsp
-        lua-language-server
+        lua-language-server     # Lua Lsp
         stylua
         nixd
-        go
-        gopls
+        gopls                   # Go Lsp
+        markdownlint-cli
+        # Debugger 
+        delve                   # Go Debugger
     ];
 
     home.sessionVariables = {
