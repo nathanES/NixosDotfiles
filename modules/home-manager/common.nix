@@ -21,7 +21,6 @@ in
         vlc
         yazi
         qutebrowser
-        go
     ];
 
     programs.bash = {
