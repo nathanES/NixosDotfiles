@@ -1,8 +1,7 @@
 { pkgs, ... }:
 {
     imports = [
-        ./services/hyprland.nix
-	./services/games.nix
-        ./services/nvidia.nix
+        ./features/games.nix
+        ./features/nvidia.nix
     ];
 }

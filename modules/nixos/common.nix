@@ -1,5 +1,9 @@
 { pkgs, username, ... }:
 {
+    imports = [
+        ./features/hyprland.nix
+        ./features/docker.nix
+    ];
     services.getty.autologinUser = "${username}";
 
     # Define a user account. Don't forget to set a password with ‘passwd’.

@@ -1,16 +1,17 @@
 { config, pkgs, lib, ... }:
 {
     nixpkgs.config.allowUnfreePackages = [
-	"ankama-launcher"
+        "ankama-launcher"
         "steam"
         "steam-unwrapped"
     ];
     environment.systemPackages = with pkgs; [
-	ankama-launcher
+        ankama-launcher
     ];
 
     programs.steam = {
         enable = true;
+        gamescopeSession.enable = true;
     };
 
     programs = {
@@ -18,6 +19,5 @@
             enable = true;
             capSysNice = true;
         };
-        steam.gamescopeSession.enable = true;
     };
 }

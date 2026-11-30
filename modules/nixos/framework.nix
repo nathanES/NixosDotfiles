@@ -1,8 +1,7 @@
 { config, lib, pkgs,  ... }:
 {
     imports = [
-        ./services/hyprland.nix
-	./services/games.nix
+        ./features/games.nix
     ];
     services.upower.enable = true;
 }

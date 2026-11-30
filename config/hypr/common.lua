@@ -11,8 +11,8 @@
 
 local terminal = "alacritty"
 local fileManager = "yazi"
-local menu = "hyprlauncher"
-local browser = "qutebrowser" 
+local menu = "caelestia shell drawers toggle launcher"
+local browser = "qutebrowser"
 
 -------------------
 ---- AUTOSTART ----

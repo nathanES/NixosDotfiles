@@ -11,7 +11,7 @@
     programs.caelestia = {
         enable = true;
         systemd = {
-            enable = false; # if you prefer starting from your compositor
+            enable = false;
             target = "graphical-session.target";
             environment = [];
         };
