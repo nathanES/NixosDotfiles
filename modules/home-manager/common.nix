@@ -1,4 +1,4 @@
-{ pkgs, config, username, home, hostname, dotfiles, ... }:
+{ pkgs, config, lib, osConfig ? null, username, home, hostname, dotfiles, ... }:
 let
     link = config.lib.file.mkOutOfStoreSymlink;
 in
@@ -12,17 +12,6 @@ in
         ./programs/neovim.nix
     ];
 
-    # Packages for all hosts
-    home.packages = with pkgs; [
-        wget
-        curl
-        alacritty
-        ani-cli
-        vlc
-        yazi
-        qutebrowser
-    ];
-
     programs.bash = {
         enable = true;
         shellAliases = {
@@ -32,6 +21,17 @@ in
             vi = "nvim";
         };
     };
+
+    # Packages for all hosts
+    home.packages = ( with pkgs; [
+        wget
+        curl
+        alacritty
+        ani-cli
+        vlc
+        yazi
+        qutebrowser
+    ]) ++ lib.optional (osConfig.virtualisation.docker.enable or false) pkgs.lazydocker;
 
     # ---
     # Hyprland
