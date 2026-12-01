@@ -11,7 +11,7 @@
         isNormalUser = true;
         extraGroups = [ "wheel" "networkmanager"]; # Enable ‘sudo’ for the user.
         packages = with pkgs; [
-        tree
+            tree
         ];
     };
 
@@ -38,10 +38,4 @@
             AddKeysToAgent yes
         '';
     };
-
-    programs.bash.loginShellInit = ''
-        if [ "$(tty)" = "/dev/tty1" ] && [ -z "$HYPRLAND_INSTANCE_SIGNATURE" ]; then
-            exec start-hyprland
-        fi
-    '';
 }

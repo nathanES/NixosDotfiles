@@ -25,7 +25,7 @@
             paths.wallpaperDir = "${dotfiles}/wallpapers";
         };
         cli = {
-            enable = true; # Also add caelestia-cli to path
+            enable = true;
             settings = {
                 theme.enableGtk = false;
             };
