@@ -1,13 +1,11 @@
 { config, pkgs, lib, ... }:
 {
     nixpkgs.config.allowUnfreePackages = [
-        "ankama-launcher"
         "steam"
         "steam-unwrapped"
     ];
-    environment.systemPackages = with pkgs; [
-        ankama-launcher
-    ];
+    #environment.systemPackages = with pkgs; [
+    #];
 
     programs.steam = {
         enable = true;
