@@ -1,22 +1,21 @@
-{ config, lib, pkgs, ... }:
+{ hostname, ... }:
 {
     imports = [
         ./hardware-configuration.nix
-        ../../modules/nixos/common.nix
-        ../../modules/nixos/desktop.nix
     ];
 
-    networking.hostName = "desktop";
+    networking.hostName = hostname;
 
     boot.loader.systemd-boot.enable = true;
     boot.loader.efi.canTouchEfiVariables = true;
 
-    environment.systemPackages = with pkgs; [
-        vim-full
-        git
-        chromium
-    ];
-
     system.stateVersion = "26.05"; # NEVER delete this line
+
+    myModules = {
+        gaming.enable = true;
+        system = {
+            nvidia.enable = true;
+        };
+    };
 }
 
