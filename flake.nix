@@ -26,6 +26,7 @@
         } // extraArgs;
         modules = [
             ./hosts/${hostname}
+            ./modules
             home-manager.nixosModules.home-manager
             {
                 home-manager = {
@@ -35,12 +36,6 @@
                     extraSpecialArgs = {
                         inherit hostname username home dotfiles;
                     } // extraArgs;
-                    users.${username} = {
-                        imports = [
-                            ./modules/home-manager/common.nix
-                            ./modules/home-manager/${hostname}.nix
-                        ];
-                    };
                 };
             }
         ];
