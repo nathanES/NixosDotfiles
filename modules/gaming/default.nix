@@ -2,6 +2,7 @@
 {
     imports = [
         ./steam.nix
+        ./ankama-launcher.nix
     ];
 
     options = {
