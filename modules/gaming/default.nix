@@ -3,6 +3,7 @@
     imports = [
         ./steam.nix
         ./ankama-launcher.nix
+        ./outfox.nix
     ];
 
     options = {
