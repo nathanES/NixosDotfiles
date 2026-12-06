@@ -18,6 +18,7 @@ let
             install -m 444 -D ${appimageContents}/zaap.desktop $out/share/applications/${pname}.desktop
             install -m 444 -D ${appimageContents}/zaap.png $out/share/icons/hicolor/512x512/apps/${pname}.png
             substituteInPlace $out/share/applications/${pname}.desktop --replace-fail 'Exec=AppRun' 'Exec=${pname}'
+            cp -r ${appimageContents}/usr/share/icons $out/share/
         '';
     };
 in
