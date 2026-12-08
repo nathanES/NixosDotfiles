@@ -12,5 +12,7 @@
         ./system
         ./anime.nix
         ./qutebrowser.nix
+        ./mpv.nix
+        ./vlc.nix
     ];
 }
