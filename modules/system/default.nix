@@ -21,5 +21,6 @@
         ./ssh.nix
         ./yazi.nix
         ./cli-tool.nix
+        ./unzip.nix
     ];
 }
