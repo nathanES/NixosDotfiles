@@ -1,4 +1,4 @@
-{ pkgs, lib, config, username, ... }:
+{ pkgs, lib, config, dotfiles, username, ... }:
 {
     options = {
         myModules.music.rmpc.enable = lib.mkOption {
@@ -24,6 +24,7 @@
                 '';
             };
             programs.rmpc.enable = true;
+            xdg.configFile."rmpc/config.ron".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/config/rmpc/config.ron";
         };
     };
 }
