@@ -1,18 +1,18 @@
 { pkgs, lib, config, username, ... }:
 {
     options = {
-        myModules.anime-cli.enable = lib.mkOption {
+        myModules.video.vlc.enable = lib.mkOption {
           type = lib.types.bool;
           default = true;
-          description = "Enables ani-cli";
+          description = "Enables vlc";
         };
     };
 
-    config = lib.mkIf config.myModules.anime-cli.enable {
+    config = lib.mkIf config.myModules.video.vlc.enable {
         home-manager.users.${username} = { ... }:
         {
             home.packages = with pkgs; [
-                ani-cli
+                vlc
             ];
         };
     };

@@ -1,18 +1,18 @@
 { pkgs, lib, config, username, ... }:
 {
     options = {
-        myModules.vlc.enable = lib.mkOption {
+        myModules.music.mpv.enable = lib.mkOption {
           type = lib.types.bool;
-          default = true;
-          description = "Enables vlc";
+          default = false;
+          description = "Enables mpv";
         };
     };
 
-    config = lib.mkIf config.myModules.vlc.enable {
+    config = lib.mkIf config.myModules.music.mpv.enable {
         home-manager.users.${username} = { ... }:
         {
             home.packages = with pkgs; [
-                vlc
+                mpv
             ];
         };
     };

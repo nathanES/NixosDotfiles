@@ -1,0 +1,29 @@
+{ pkgs, lib, config, username, ... }:
+{
+    options = {
+        myModules.music.rmpc.enable = lib.mkOption {
+          type = lib.types.bool;
+          default = true;
+          description = "Enables rmpc";
+        };
+    };
+
+    config = lib.mkIf config.myModules.music.rmpc.enable {
+        home-manager.users.${username} = { config, ... }:
+        {
+            services.mpd = {
+                enable = true;
+                musicDirectory = "${config.home.homeDirectory}/Music";
+                network.listenAddress = "127.0.0.1";
+                extraConfig = ''
+                  auto_update "yes"
+                  audio_output {
+                    type "pipewire"
+                    name "PipeWire Sound Server"
+                  }
+                '';
+            };
+            programs.rmpc.enable = true;
+        };
+    };
+}

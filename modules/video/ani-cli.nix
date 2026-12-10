@@ -1,18 +1,18 @@
 { pkgs, lib, config, username, ... }:
 {
     options = {
-        myModules.mpv.enable = lib.mkOption {
+        myModules.video.anime-cli.enable = lib.mkOption {
           type = lib.types.bool;
           default = true;
-          description = "Enables mpv";
+          description = "Enables ani-cli";
         };
     };
 
-    config = lib.mkIf config.myModules.mpv.enable {
+    config = lib.mkIf config.myModules.video.anime-cli.enable {
         home-manager.users.${username} = { ... }:
         {
             home.packages = with pkgs; [
-                mpv
+                ani-cli
             ];
         };
     };

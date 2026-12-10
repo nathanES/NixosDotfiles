@@ -10,9 +10,8 @@
         ./coding
         ./gaming
         ./system
-        ./anime.nix
+        ./music
+        ./video
         ./qutebrowser.nix
-        ./mpv.nix
-        ./vlc.nix
     ];
 }
