@@ -12,6 +12,7 @@
     system.stateVersion = "26.05"; # NEVER delete this line
 
     myModules = {
+        syncthing.enable = true;
         gaming.enable = true;
         system = {
             battery.enable = true;
