@@ -12,6 +12,7 @@
       curl
       wget
       tree
+      bat
     ];
   };
 }
