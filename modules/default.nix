@@ -13,5 +13,6 @@
         ./music
         ./video
         ./qutebrowser.nix
+        ./syncthing.nix
     ];
 }
