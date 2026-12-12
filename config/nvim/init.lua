@@ -884,6 +884,18 @@ end
 -- kickstart.plugins.* examples
 -- ============================================================
 do
+  -- Setup nvim-orgmode
+  vim.pack.add({ 'https://github.com/nvim-orgmode/orgmode' })
+
+  -- Setup orgmode
+  require('orgmode').setup({
+    org_agenda_files = '~/orgfiles/**/*',
+    org_default_notes_file = '~/orgfiles/refile.org',
+  })
+
+  -- Experimental LSP support
+  vim.lsp.enable('org')
+    
   -- The following comments only work if you have downloaded the kickstart repo, not just copy pasted the
   -- init.lua. If you want these files, they are in the repository, so you can just download them and
   -- place them in the correct locations.
