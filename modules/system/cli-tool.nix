@@ -13,6 +13,8 @@
       wget
       tree
       bat
+      wl-clipboard
+      clipse
     ];
   };
 }
