@@ -1,4 +1,4 @@
-{ pkgs, lib, config, username, ... }:
+{ pkgs, lib, config, dotfiles, username, ... }:
 {
     options = {
         myModules.system.bash.enable = lib.mkOption {
@@ -8,7 +8,7 @@
         };
     };
     config = lib.mkIf config.myModules.system.bash.enable {
-        home-manager.users.${username} = { ... }: 
+        home-manager.users.${username} = { config, ... }: 
         {
             programs.bash = {
                 enable = true;
@@ -23,6 +23,8 @@
                 enable = true;
                 enableBashIntegration = true;
             };
+
+                #home.file.".bashrc".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/config/bash/bashrc";
         };
     };
 }
