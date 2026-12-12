@@ -26,13 +26,13 @@
                         "framework" = { id = "UT5CWQO-MG6JKZO-HP24K3K-ZRMWSGA-LFMBPCD-FG4HI4L-7H33AGZ-FYTICQX"; };
                         "fiio" = { id = "2YKL5XT-OV5ZKB4-IT2DXYV-C4NQTH4-QE5MI67-43WJOTW-AX3WRIG-YYQCCQC"; };
                         "samsung" = { id = "ZVHGVV2-3C2KCRC-7KMJWTD-YWK52E6-RN3PE2I-JRLEBYE-RBKTGG4-BYEB4QC"; };
-                            #"desktop" = { id = "TODO"; };
+                        "desktop" = { id = "F536YUR-6TR3EPR-R5APYJ6-25C7J7I-JGDDMR5-TTUHDDD-E3GTS6P-C4YGRAA"; };
                             #"iPhone" = { id = "TODO"; };
                     };
                     folders = {
                         Music = {
                             path = "${config.home.homeDirectory}/Music";
-                            devices = [ "framework" "samsung" "fiio"];
+                            devices = [ "framework" "samsung" "fiio" "desktop"];
                         };
                     };
                 };
