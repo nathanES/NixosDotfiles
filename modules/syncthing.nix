@@ -23,16 +23,16 @@
                 settings = { 
                     gui.user = username; 
                     devices = { 
-                        "framework" = { id = "TODO"; };
-                        "desktop" = { id = "TODO"; };
-                        "fiio" = { id = "TODO"; };
-                        "iPhone" = { id = "TODO"; };
-                        "samsung" = { id = "TODO"; };
+                        "framework" = { id = "UT5CWQO-MG6JKZO-HP24K3K-ZRMWSGA-LFMBPCD-FG4HI4L-7H33AGZ-FYTICQX"; };
+                        "fiio" = { id = "2YKL5XT-OV5ZKB4-IT2DXYV-C4NQTH4-QE5MI67-43WJOTW-AX3WRIG-YYQCCQC"; };
+                        "samsung" = { id = "ZVHGVV2-3C2KCRC-7KMJWTD-YWK52E6-RN3PE2I-JRLEBYE-RBKTGG4-BYEB4QC"; };
+                            #"desktop" = { id = "TODO"; };
+                            #"iPhone" = { id = "TODO"; };
                     };
                     folders = {
                         Music = {
                             path = "${config.home.homeDirectory}/Music";
-                            devices = [ "framework" "desktop" "fiio" "iPhone" "samsung" ];
+                            devices = [ "framework" "samsung" "fiio"];
                         };
                     };
                 };
