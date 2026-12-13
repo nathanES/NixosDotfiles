@@ -14,5 +14,6 @@
         ./video
         ./qutebrowser.nix
         ./syncthing.nix
+        ./obsidian.nix
     ];
 }
