@@ -15,7 +15,7 @@
                 rmpc
                 playerctl
             ];
-                #programs.rmpc.enable = true;
+
             services.mpd = {
                 enable = true;
                 musicDirectory = "${config.home.homeDirectory}/Music";
