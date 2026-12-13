@@ -11,6 +11,11 @@
     config = lib.mkIf config.myModules.music.rmpc.enable {
         home-manager.users.${username} = { config, ... }:
         {
+            home.packages =  with pkgs; [
+                rmpc
+                playerctl
+            ];
+                #programs.rmpc.enable = true;
             services.mpd = {
                 enable = true;
                 musicDirectory = "${config.home.homeDirectory}/Music";
@@ -23,7 +28,8 @@
                   }
                 '';
             };
-            programs.rmpc.enable = true;
+            services.mpd-mpris.enable = true;
+
             xdg.configFile."rmpc/config.ron".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/config/rmpc/config.ron";
         };
     };
