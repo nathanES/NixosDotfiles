@@ -15,6 +15,7 @@
       bat
       wl-clipboard
       clipse
+      jq
     ];
   };
 }
