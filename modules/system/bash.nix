@@ -18,13 +18,16 @@
                     vim = "nvim";
                     vi = "nvim";
                 };
+                initExtra = ''
+                  if [ -f "${dotfiles}/config/bash/bashrc" ]; then
+                    source "${dotfiles}/config/bash/bashrc"
+                  fi
+                '';
             };
             programs.starship = {
                 enable = true;
                 enableBashIntegration = true;
             };
-
-                #home.file.".bashrc".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/config/bash/bashrc";
         };
     };
 }
