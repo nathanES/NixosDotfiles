@@ -51,6 +51,10 @@
                 hostname = "desktop";
                 extraArgs = { inherit caelestia-shell; };
             };
+            thinkpad = mkHost {
+                hostname = "thinkpad";
+                extraArgs = { inherit caelestia-shell; };
+            };
         };
     };
 }
