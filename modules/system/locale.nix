@@ -13,7 +13,7 @@
         LC_TELEPHONE = "fr_FR.UTF-8";
         LC_TIME = "fr_FR.UTF-8";
     };
-    services.xservcer.xkb = {
+    services.xserver.xkb = {
         layout = "fr";
         variant ="";
     };
